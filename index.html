@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wedding party timeline</title>
-<meta name="claude:search" content="A wedding weekend timeline for the wedding party: when and where to be, and who is included, for arrival, a group hike, the rehearsal, dinner, ceremony and reception. Dusk red-rock illustration at the top, then a day-by-day schedule that marks each time as set, draft or still to come. Also known as a run of show or day-of schedule.">
+<meta name="claude:search" content="A wedding weekend timeline for the wedding party: when and where to be, and who is included, for arrival, a group hike, the rehearsal, dinner, ceremony and reception. Dusk red-rock illustration at the top, then a day-by-day schedule that marks each time as set, draft or still to come. Visitors can pick the parts they want and save them as a picture. Also known as a run of show or day-of schedule.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#3a1d52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap">
@@ -34,7 +34,7 @@ h2.day{font-size:clamp(32px,5vw,50px)}
 .sub{color:var(--soft);margin-top:6px}
 .how{margin-top:16px;max-width:62ch}
 .list{list-style:none;margin:26px 0 0;padding:0}
-.list li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 28px;padding:18px 0;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:4px 28px;padding:18px 0;border-top:1px solid var(--line)}
 .t{font:400 27px/1.15 Gloock,Georgia,serif;font-variant-numeric:lining-nums}
 .t.no{font:600 18px/1.6 Figtree,system-ui,sans-serif;color:var(--soft)}
 .tag{display:block;font:600 14px/1.5 Figtree,system-ui,sans-serif;color:var(--soft)}
@@ -45,6 +45,24 @@ h2.day{font-size:clamp(32px,5vw,50px)}
 .must{background:light-dark(#ffe3cd,#3a1d52);margin-inline:-16px;padding-inline:16px!important;border-radius:10px;border-top-color:transparent!important}
 .must .w p{color:var(--ink)}
 .must+li{border-top-color:transparent}.must+.must{margin-top:8px}
+.pick h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+.pick p+p{margin-top:16px}.pick .how{color:var(--soft)}
+button{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:46px;padding:10px 20px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button.go1{background:#ffd3ae;border-color:#ffd3ae;color:#2b1539}
+.tick{display:grid;place-items:center;width:48px;height:48px;margin:-6px -8px 0 0;cursor:pointer}
+.tick input{appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--soft);border-radius:7px;cursor:pointer;display:grid;place-items:center}
+.tick input:checked{background:var(--rock);border-color:var(--rock)}
+.tick input:checked::after{content:"";width:7px;height:14px;margin-top:-4px;border:solid var(--bg);border-width:0 3px 3px 0;transform:rotate(45deg)}
+#bar{position:sticky;bottom:0;z-index:2;background:var(--plum);color:#fff;border-top:1px solid #6b4a86;padding:12px max(5vw,18px) max(12px,env(safe-area-inset-bottom,0px))}
+#bar div{max-width:1040px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap}
+#bar span{display:flex;gap:10px}
+[hidden]{display:none!important}
+dialog{border:0;border-radius:16px;padding:20px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(20,8,30,.7)}
+dialog h2{font-size:28px;margin-bottom:8px}
+dialog img{display:block;width:100%;max-height:48dvh;object-fit:contain;margin:14px 0;background:light-dark(#ecd2c0,#2b1a3b);border-radius:8px}
+dialog div{display:flex;gap:10px;flex-wrap:wrap}
+dialog .go1{background:var(--plum);border-color:var(--plum);color:#fff}
 .next{border-top:1px solid var(--line)}
 footer{background:var(--plum);color:#fff}
 .go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
@@ -52,8 +70,8 @@ footer h2{font-size:26px;margin-bottom:10px}
 footer p+p{margin-top:10px}
 .at{margin-top:36px;font-size:15px;opacity:.85}
 @media(max-width:760px){.key ol{grid-template-columns:repeat(2,minmax(0,1fr))}.go{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.list li{grid-template-columns:minmax(0,1fr)}.tag{display:inline;margin-left:10px}}
-@media print{header svg{height:260px}.list li{break-inside:avoid}}
+@media(max-width:560px){.list li{grid-template-columns:minmax(0,1fr) auto}.list .w{grid-column:1/-1}.list .tick{grid-row:1;grid-column:2;margin:-8px -10px -8px 0}.tag{display:inline;margin-left:10px}}
+@media print{#bar,.tick,.pick button{display:none}header svg{height:260px}.list li{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -91,9 +109,14 @@ footer p+p{margin-top:10px}
 </div></section>
 
 <main>
-<section class="band"><div class="in">
-<h2 class="day">Friday, January 22</h2>
+<section class="band pick"><div class="in">
+<h2>Make your own</h2>
+<p>Pick the parts you’re coming to, then save them as a picture on your phone.</p>
+<p><button id="all" type="button">Pick everything</button></p>
 <p class="how">Times marked “set” are firm. “Draft” times may still shift a little. All times are Arizona time, two hours behind Eastern and one behind Central.</p>
+</div></section>
+<section class="band next"><div class="in">
+<h2 class="day">Friday, January 22</h2>
 <ol class="list" id="fri"></ol>
 </div></section>
 <section class="band next"><div class="in">
@@ -107,6 +130,9 @@ footer p+p{margin-top:10px}
 </div></section>
 </main>
 
+<div id="bar" hidden><div><b id="n" aria-live="polite"></b><span><button id="clear" type="button">Clear</button><button id="make" class="go1" type="button">Make picture</button></span></div></div>
+<dialog id="dlg" aria-labelledby="dh"><h2 id="dh">Your timeline</h2><p id="tip"></p><img id="pic" alt="Picture of the timeline parts you picked"><div><button id="save" class="go1" type="button">Save picture</button><button id="shut" type="button">Close</button></div></dialog>
+
 <footer class="band"><div class="in">
 <div class="go">
 <section><h2>Sky Ranch Lodge</h2><p>1105 Airport Road, Sedona, AZ 86336</p><p>The events venue is at the far end of the property, next to the Events Parking Lot.</p><p><a href="https://www.google.com/maps/search/?api=1&query=Sky+Ranch+Lodge+1105+Airport+Road+Sedona+AZ">Open in Maps</a></p></section>
@@ -117,7 +143,7 @@ footer p+p{margin-top:10px}
 </div></footer>
 
 <script>{
-// Edit times here. Status: "set", "draft", or "" when the time isn't known yet. must:1 highlights a row. "who" is who's included.
+// Edit times here. Status: "set", "draft", or "" when the time isn't known yet. must:1 highlights a row. "w" is also how a phone remembers a tick. "who" is who's included.
 const fri=[
  {t:"Afternoon",s:"draft",w:"Head up to Sedona and check in",who:"Shannon, Adam and immediate family",d:"Sky Ranch Lodge."}
 ];
@@ -146,10 +172,91 @@ const sun=[
  {t:"9:00 PM",s:"set",w:"Send-off and end of the night",who:"Everyone",d:""}
 ];
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const row=e=>`<li${e.must?' class="must"':""}><div>${e.t?`<span class="t">${e.t}</span><span class="tag ${e.s}">${e.s==="set"?"Set":"Draft"}</span>`:'<span class="t no">Time to come</span>'}</div><div class="w"><b>${esc(e.w)}</b><p class="who">${esc(e.who)}</p>${e.d?`<p>${esc(e.d)}</p>`:""}</div></li>`;
+const row=e=>`<li${e.must?' class="must"':""}><div>${e.t?`<span class="t">${e.t}</span><span class="tag ${e.s}">${e.s==="set"?"Set":"Draft"}</span>`:'<span class="t no">Time to come</span>'}</div><div class="w"><b>${esc(e.w)}</b><p class="who">${esc(e.who)}</p>${e.d?`<p>${esc(e.d)}</p>`:""}</div><label class="tick"><input type="checkbox" data-w="${esc(e.w)}" aria-label="Add ${esc(e.w)} to my picture"></label></li>`;
 document.getElementById("fri").innerHTML=fri.map(row).join("");
 document.getElementById("sat").innerHTML=sat.map(row).join("");
 document.getElementById("sun").innerHTML=sun.map(row).join("");
+
+// Pick parts and save them as a picture
+const $=i=>document.getElementById(i),KEY="wedding-timeline-picks";
+const updated=document.querySelector(".at").textContent.split(".")[0];
+const days=[["Friday, January 22",fri],["Saturday, January 23",sat],["Sunday, January 24",sun]];
+const boxes=[...document.querySelectorAll(".tick input")];
+const picked=()=>new Set(boxes.filter(b=>b.checked).map(b=>b.dataset.w));
+const sync=()=>{
+ const n=picked().size;
+ $("bar").hidden=!n;$("n").textContent=n+(n===1?" part picked":" parts picked");
+ try{localStorage.setItem(KEY,JSON.stringify([...picked()]))}catch{}
+};
+try{const old=JSON.parse(localStorage.getItem(KEY)||"[]");boxes.forEach(b=>b.checked=old.includes(b.dataset.w))}catch{}
+boxes.forEach(b=>b.addEventListener("change",sync));sync();
+$("all").onclick=()=>{boxes.forEach(b=>b.checked=true);sync()};
+$("clear").onclick=()=>{boxes.forEach(b=>b.checked=false);sync()};
+
+const W=1080,M=72,serif="Gloock,Georgia,serif",sans="Figtree,system-ui,sans-serif";
+// Runs twice: once to measure the height, once to draw.
+const paint=(c,H,draw)=>{
+ const set=picked();let y=0;
+ const text=(t,x,font,color,lh,max)=>{
+  c.font=font;c.fillStyle=color;let line="";
+  const out=()=>{y+=lh;if(draw)c.fillText(line,x,y-lh*.25)};
+  for(const w of t.split(" ")){const next=line?line+" "+w:w;if(line&&c.measureText(next).width>max){out();line=w}else line=next}
+  if(line)out();
+ };
+ if(draw){
+  c.fillStyle="#fff6ee";c.fillRect(0,0,W,H);
+  const g=c.createLinearGradient(0,0,0,330);g.addColorStop(0,"#3a1d52");g.addColorStop(.6,"#8d3a6b");g.addColorStop(1,"#f07f55");
+  c.fillStyle=g;c.fillRect(0,0,W,330);
+  c.fillStyle="#7c2a2a";c.beginPath();
+  [[0,330],[0,290],[120,280],[150,262],[290,262],[320,286],[640,292],[690,262],[715,232],[800,230],[822,256],[930,258],[965,284],[1080,280],[1080,330]].forEach(([a,b],i)=>i?c.lineTo(a,b):c.moveTo(a,b));c.fill();
+ }
+ y=48;text("Shannon & Adam",M,"400 92px "+serif,"#fff",112,W-2*M);
+ text("My wedding weekend in Sedona",M,"400 36px "+sans,"#fff",50,W-2*M);
+ y=350;
+ for(const [day,list] of days){
+  const rows=list.filter(e=>set.has(e.w));if(!rows.length)continue;
+  y+=34;text(day,M,"400 58px "+serif,"#2b1539",74,W-2*M);y+=14;
+  for(const e of rows){
+   if(draw){c.fillStyle="#ecd2c0";c.fillRect(M,y,W-2*M,2)}
+   y+=20;const top=y;
+   text(e.t||"Time to come",M,e.t?"400 44px "+serif:"600 32px "+sans,e.t?"#2b1539":"#6a4a72",54,250);
+   if(e.s==="draft")text("Draft",M,"600 27px "+sans,"#6a4a72",36,250);
+   const left=y;y=top;const x=M+280,mw=W-M-x;
+   text(e.w,x,"700 38px "+sans,"#2b1539",50,mw);
+   text(e.who,x,"600 30px "+sans,"#b23f1d",42,mw);
+   if(e.d)text(e.d,x,"400 30px "+sans,"#6a4a72",42,mw);
+   y=Math.max(y,left)+22;
+  }
+ }
+ y+=30;const foot=y;
+ if(draw){c.fillStyle="#3a1d52";c.fillRect(0,foot,W,H-foot)}
+ y+=28;text("All times are Arizona time. "+updated+". Times can change, so check the page:",M,"400 28px "+sans,"#fff",40,W-2*M);
+ text("shmallen87.github.io/wedding-timeline",M,"600 32px "+sans,"#ffd3ae",48,W-2*M);
+ return Math.ceil(y+30);
+};
+const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+let file=null,url="";
+$("make").onclick=async()=>{
+ const b=$("make");b.disabled=true;
+ try{
+  try{await Promise.all(["400 40px Gloock","400 30px Figtree","600 30px Figtree","700 30px Figtree"].map(f=>document.fonts.load(f)))}catch{}
+  const cv=document.createElement("canvas"),c=cv.getContext("2d");
+  cv.width=W;cv.height=10;const H=paint(c,0,false);cv.height=H;paint(c,H,true);
+  const blob=await new Promise((ok,no)=>cv.toBlob(x=>x?ok(x):no(new Error("no picture")),"image/png"));
+  file=new File([blob],"wedding-timeline.png",{type:"image/png"});
+  if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(blob);$("pic").src=url;
+  $("tip").textContent=iOS?"Tap Save picture, then choose Save Image. You can also press and hold the picture.":"Tap Save picture. On a phone, you can also press and hold the picture.";
+  $("dlg").showModal();
+ }catch{$("n").textContent="That didn’t work. Try again, or take a screenshot."}
+ b.disabled=false;
+};
+$("save").onclick=async()=>{
+ if(iOS&&navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}
+ }
+ const a=document.createElement("a");a.href=url;a.download=file.name;document.body.append(a);a.click();a.remove();
+};
+$("shut").onclick=()=>$("dlg").close();
 }</script>
 </body>
 </html>
