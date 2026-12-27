@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wedding party timeline</title>
-<meta name="claude:search" content="A wedding weekend timeline for the wedding party: when and where to be for the rehearsal, dinner, ceremony and reception. Dusk red-rock illustration at the top, then a day-by-day schedule that marks each time as set, draft or still to come. Also known as a run of show or day-of schedule.">
+<meta name="claude:search" content="A wedding weekend timeline for the wedding party: when and where to be, and who is included, for arrival, the rehearsal, dinner, ceremony and reception. Dusk red-rock illustration at the top, then a day-by-day schedule that marks each time as set, draft or still to come. Also known as a run of show or day-of schedule.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#3a1d52">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600;700&display=swap">
@@ -41,10 +41,11 @@ h2.day{font-size:clamp(32px,5vw,50px)}
 .tag.set{color:var(--rock)}
 .w b{font-size:20px;line-height:1.3;display:block}
 .w p{color:var(--soft);max-width:60ch}
+.w .who{color:var(--rock);font-weight:600}
 .must{background:light-dark(#ffe3cd,#3a1d52);margin-inline:-16px;padding-inline:16px!important;border-radius:10px;border-top-color:transparent!important}
 .must .w p{color:var(--ink)}
 .must+li{border-top-color:transparent}.must+.must{margin-top:8px}
-.sunday{border-top:1px solid var(--line)}
+.next{border-top:1px solid var(--line)}
 footer{background:var(--plum);color:#fff}
 .go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
 footer h2{font-size:26px;margin-bottom:10px}
@@ -76,7 +77,7 @@ footer p+p{margin-top:10px}
 <path fill="#3a1d52" d="M0 574Q220 540 460 572T900 568 1200 566V600H0z"/>
 <g fill="#3a1d52"><ellipse cx="90" cy="556" rx="44" ry="22"/><ellipse cx="140" cy="566" rx="34" ry="16"/><ellipse cx="640" cy="566" rx="38" ry="16"/><ellipse cx="1090" cy="558" rx="50" ry="22"/></g>
 </svg>
-<div><h1>Shannon &amp; Adam</h1><p>Wedding party timeline<br>January 23 and 24, 2027 in Sedona, Arizona</p></div>
+<div><h1>Shannon &amp; Adam</h1><p>Wedding party timeline<br>January 22 to 24, 2027 in Sedona, Arizona</p></div>
 </header>
 
 <section class="band key"><div class="in">
@@ -91,11 +92,15 @@ footer p+p{margin-top:10px}
 
 <main>
 <section class="band"><div class="in">
+<h2 class="day">Friday, January 22</h2>
+<p class="how">Times marked “set” are firm. “Draft” times may still shift a little. All times are Arizona time, two hours behind Eastern and one behind Central.</p>
+<ol class="list" id="fri"></ol>
+</div></section>
+<section class="band next"><div class="in">
 <h2 class="day">Saturday, January 23</h2>
-<p class="how">Times marked “set” are firm. “Draft” times come from the venue’s working schedule and may shift a little. All times are Arizona time, two hours behind Eastern and one behind Central.</p>
 <ol class="list" id="sat"></ol>
 </div></section>
-<section class="band sunday"><div class="in">
+<section class="band next"><div class="in">
 <h2 class="day">Sunday, January 24</h2>
 <p class="sub">Wedding day. Sunset is about 5:47 PM.</p>
 <ol class="list" id="sun"></ol>
@@ -112,30 +117,35 @@ footer p+p{margin-top:10px}
 </div></footer>
 
 <script>{
-// Edit times here. Status: "set", "draft", or "" when the time isn't known yet. must:1 highlights a row.
+// Edit times here. Status: "set", "draft", or "" when the time isn't known yet. must:1 highlights a row. "who" is who's included.
+const fri=[
+ {t:"Afternoon",s:"draft",w:"Head up to Sedona and check in",who:"Shannon, Adam and immediate family",d:"Sky Ranch Lodge."}
+];
 const sat=[
- {t:"2:00 PM",s:"set",w:"Ceremony rehearsal",d:"Sky Ranch Lodge events venue. Wedding party, officiant and parents. It takes about 20 minutes.",must:1},
- {t:"5:00 PM",s:"set",w:"Rehearsal dinner",d:"Broome & Orchard in Sedona, hosted by Adam’s parents.",must:1}
+ {t:"2:00 PM",s:"set",w:"Ceremony rehearsal",who:"All wedding party and immediate family",d:"Sky Ranch Lodge events venue, with our officiant. It takes about 20 minutes.",must:1},
+ {t:"5:00 PM",s:"set",w:"Rehearsal dinner",who:"Wedding party and immediate family",d:"Broome & Orchard in Sedona, hosted by Adam’s parents.",must:1}
 ];
 const sun=[
- {t:"",s:"",w:"Hair, makeup and getting ready",d:"Shannon’s side gets ready in her room at Sky Ranch, Adam’s side in the Bro Barn. Start times are on the way."},
- {t:"",s:"",w:"First look",d:"At the koi pond, before guests arrive."},
- {t:"",s:"",w:"Wedding party portraits",d:"At the ceremony spot, before guests arrive. Be fully dressed and ready."},
- {t:"3:30 PM",s:"draft",w:"Guests start arriving",d:"The venue opens with music."},
- {t:"3:50 PM",s:"draft",w:"Line up for the ceremony",d:"The whole wedding party.",must:1},
- {t:"4:00 PM",s:"set",w:"Ceremony",d:"About 25 minutes, with the red rocks behind."},
- {t:"4:30 PM",s:"draft",w:"Cocktail hour",d:"Enjoy it. Shannon and Adam leave around 4:40 for photos at the Vortex lookout and are back about 5:35."},
- {t:"5:45 PM",s:"draft",w:"Grand entrance",d:"The wedding party goes in first, then Shannon and Adam. Be lined up a few minutes early.",must:1},
- {t:"5:50 PM",s:"draft",w:"First dance",d:""},
- {t:"",s:"",w:"Buffet dinner",d:"Expected to finish around 6:40."},
- {t:"6:30 PM",s:"draft",w:"Toasts, then dessert",d:"If you’re giving a toast, have it ready by now."},
- {t:"6:40 PM",s:"draft",w:"Parent dances",d:""},
- {t:"6:50 PM",s:"draft",w:"Open dancing",d:""},
- {t:"8:55 PM",s:"draft",w:"Last dance",d:""},
- {t:"9:00 PM",s:"set",w:"Send-off and end of the night",d:""}
+ {t:"",s:"",w:"Hair and makeup",who:"Bridal party",d:"In Shannon’s room at Sky Ranch Lodge."},
+ {t:"",s:"",w:"Guys get ready",who:"Adam and the groomsmen",d:"In the groom suite, near the pavilion."},
+ {t:"",s:"",w:"First look",who:"Shannon and Adam",d:"At the koi pond, before guests arrive."},
+ {t:"",s:"",w:"Wedding party portraits",who:"Wedding party",d:"At the ceremony spot, before guests arrive. Be fully dressed and ready."},
+ {t:"3:30 PM",s:"draft",w:"Guests start arriving",who:"All guests",d:"The venue opens with music."},
+ {t:"3:50 PM",s:"draft",w:"Line up for the ceremony",who:"All wedding party",d:"",must:1},
+ {t:"4:00 PM",s:"set",w:"Ceremony",who:"Everyone",d:"About 25 minutes, with the red rocks behind."},
+ {t:"4:30 PM",s:"draft",w:"Cocktail hour",who:"Everyone",d:"Enjoy it. Shannon and Adam leave around 4:40 for photos at the Vortex lookout and are back about 5:35."},
+ {t:"5:45 PM",s:"draft",w:"Grand entrance",who:"Wedding party first, then Shannon and Adam",d:"Be lined up a few minutes early.",must:1},
+ {t:"5:50 PM",s:"draft",w:"First dance",who:"Shannon and Adam",d:""},
+ {t:"",s:"",w:"Buffet dinner",who:"Everyone",d:"Expected to finish around 6:40."},
+ {t:"6:30 PM",s:"draft",w:"Toasts, then dessert",who:"Everyone",d:"If you’re giving a toast, have it ready by now."},
+ {t:"6:40 PM",s:"draft",w:"Parent dances",who:"Shannon, Adam and their parents",d:""},
+ {t:"6:50 PM",s:"draft",w:"Open dancing",who:"Everyone",d:""},
+ {t:"8:55 PM",s:"draft",w:"Last dance",who:"Everyone",d:""},
+ {t:"9:00 PM",s:"set",w:"Send-off and end of the night",who:"Everyone",d:""}
 ];
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-const row=e=>`<li${e.must?' class="must"':""}><div>${e.t?`<span class="t">${e.t}</span><span class="tag ${e.s}">${e.s==="set"?"Set":"Draft"}</span>`:'<span class="t no">Time to come</span>'}</div><div class="w"><b>${esc(e.w)}</b>${e.d?`<p>${esc(e.d)}</p>`:""}</div></li>`;
+const row=e=>`<li${e.must?' class="must"':""}><div>${e.t?`<span class="t">${e.t}</span><span class="tag ${e.s}">${e.s==="set"?"Set":"Draft"}</span>`:'<span class="t no">Time to come</span>'}</div><div class="w"><b>${esc(e.w)}</b><p class="who">${esc(e.who)}</p>${e.d?`<p>${esc(e.d)}</p>`:""}</div></li>`;
+document.getElementById("fri").innerHTML=fri.map(row).join("");
 document.getElementById("sat").innerHTML=sat.map(row).join("");
 document.getElementById("sun").innerHTML=sun.map(row).join("");
 }</script>
